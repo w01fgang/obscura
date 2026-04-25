@@ -1,0 +1,26 @@
+[package]
+name = "obscura-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "obscura-mcp"
+path = "src/main.rs"
+
+[features]
+default = []
+stealth = ["obscura-browser/stealth"]
+
+[dependencies]
+obscura-browser = { workspace = true }
+obscura-dom = { workspace = true }
+rmcp = { version = "1.5", features = ["server", "macros", "transport-io", "schemars"] }
+schemars = "1.0"
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
